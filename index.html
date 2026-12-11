@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tube Rubi</title>
-  <!-- Ícones do Google Material Icons -->
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     * {
@@ -44,7 +43,7 @@
       color: #ffffff;
     }
 
-    /* Logo Tube Rubi (Estilo Caixa Laranja e Preto) */
+    /* Logo Tube Rubi */
     .logo {
       display: flex;
       align-items: center;
@@ -285,7 +284,69 @@
       color: #999999;
     }
 
-    /* Responsividade */
+    /* Player de Vídeo (Modal) */
+    .player-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.92);
+      z-index: 999;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .player-box {
+      width: 100%;
+      max-width: 900px;
+      background-color: #111111;
+      border: 1px solid #ff9000;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .player-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      background-color: #0b0b0b;
+      border-bottom: 1px solid #222222;
+    }
+
+    .player-header h3 {
+      font-size: 16px;
+      color: #ffffff;
+    }
+
+    .close-btn {
+      background-color: #ff9000;
+      color: #000000;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%; /* Proporção 16:9 */
+      height: 0;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
     @media (max-width: 768px) {
       aside {
         display: none;
@@ -302,7 +363,7 @@
   <header>
     <div class="header-left">
       <span class="material-icons menu-icon">menu</span>
-      <a href="#" class="logo">
+      <a href="#" class="logo" onclick="closePlayer()">
         <span class="logo-part1">Tube</span>
         <span class="logo-part2">Rubi</span>
       </a>
@@ -326,7 +387,6 @@
 
   <!-- Corpo do Site -->
   <div class="main-container">
-    <!-- Menu Lateral -->
     <aside>
       <div class="sidebar-item active">
         <span class="material-icons">home</span>
@@ -349,13 +409,8 @@
         <span class="material-icons">history</span>
         <span>Histórico</span>
       </div>
-      <div class="sidebar-item">
-        <span class="material-icons">thumb_up</span>
-        <span>Vídeos marcados</span>
-      </div>
     </aside>
 
-    <!-- Grade de Vídeos -->
     <main>
       <div class="categories">
         <button class="chip active">Tudo</button>
@@ -363,64 +418,39 @@
         <button class="chip">Jogos</button>
         <button class="chip">Programação</button>
         <button class="chip">Ao vivo</button>
-        <button class="chip">Podcasts</button>
       </div>
 
-      <div class="video-grid" id="videoGrid">
-        <!-- Os vídeos serão carregados via JavaScript -->
-      </div>
+      <div class="video-grid" id="videoGrid"></div>
     </main>
   </div>
 
+  <!-- Janela do Player de Vídeo -->
+  <div class="player-modal" id="playerModal">
+    <div class="player-box">
+      <div class="player-header">
+        <h3 id="playerTitle">Título do Vídeo</h3>
+        <button class="close-btn" onclick="closePlayer()">X Fechar</button>
+      </div>
+      <div class="video-wrapper">
+        <iframe id="youtubeIframe" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
   <script>
+    // =========================================================================
+    // COLE SEUS LINKS REAIS DO YOUTUBE AQUI EMBAIXO!
+    // Basta colocar o link normal do YouTube no campo "youtubeUrl"
+    // =========================================================================
     const videos = [
       {
-        title: "Criando um site clone do zero com HTML, CSS e JS",
-        channel: "Dev Rubi",
-        views: "120 mil visualizações • há 2 dias",
-        duration: "14:25",
-        thumb: "https://unsplash.com",
-        initial: "DR"
+        title: "Lofi Hip Hop Radio - Músicas para Relaxar e Estudar",
+        channel: "Lofi Girl",
+        views: "Ao vivo agora",
+        duration: "AO VIVO",
+        youtubeUrl: "https://youtube.com",
+        initial: "LG"
       },
       {
-        title: "As melhores músicas para programar focado - Mix Laranja",
-        channel: "Lofi Beats BR",
-        views: "450 mil visualizações • há 1 semana",
-        duration: "1:02:10",
-        thumb: "https://unsplash.com",
-        initial: "LB"
-      },
-      {
-        title: "Como hospedar seu site grátis no GitHub Pages em 2 minutos",
-        channel: "Código Aberto",
-        views: "89 mil visualizações • há 5 dias",
-        duration: "08:40",
-        thumb: "https://unsplash.com",
-        initial: "CA"
-      },
-      {
-        title: "Setup Gamer Preto e Laranja 2026 - Tour Completo",
-        channel: "Tech Rubi",
-        views: "310 mil visualizações • há 3 semanas",
-        duration: "19:15",
-        thumb: "https://unsplash.com",
-        initial: "TR"
-      },
-      {
-        title: "Gameplay épica no modo difícil - Episódio 1",
-        channel: "Rubi Plays",
-        views: "54 mil visualizações • há 1 dia",
-        duration: "27:50",
-        thumb: "https://unsplash.com",
-        initial: "RP"
-      },
-      {
-        title: "O futuro da Inteligência Artificial no desenvolvimento web",
-        channel: "Futuro Tech",
-        views: "200 mil visualizações • há 4 dias",
-        duration: "15:03",
-        thumb: "https://unsplash.com",
-        initial: "FT"
-      }
-    ];
-
+        title: "Rick Astley - Never Gonna Give You Up (Clipe Oficial)",
+        channel: "Rick Astley",
