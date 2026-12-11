@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TUBE RUBE</title>
+  <title>Tube Rubi</title>
   <!-- Ícones do Google Material Icons -->
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
@@ -11,11 +11,11 @@
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: 'Roboto', Arial, sans-serif;
+      font-family: Arial, Helvetica, sans-serif;
     }
 
     body {
-      background-color: #0f0f0f;
+      background-color: #000000;
       color: #ffffff;
     }
 
@@ -26,11 +26,11 @@
       align-items: center;
       height: 60px;
       padding: 0 20px;
-      background-color: #0f0f0f;
+      background-color: #0b0b0b;
       position: sticky;
       top: 0;
       z-index: 100;
-      border-bottom: 1px solid #272727;
+      border-bottom: 1px solid #222222;
     }
 
     .header-left {
@@ -44,42 +44,30 @@
       color: #ffffff;
     }
 
-    /* Logo TUBE RUBI (Laranja e Preto) */
+    /* Logo Tube Rubi (Estilo Caixa Laranja e Preto) */
     .logo {
       display: flex;
       align-items: center;
       text-decoration: none;
-      gap: 6px;
+      gap: 4px;
       cursor: pointer;
     }
 
-    .logo-icon {
-      background-color: #ff6600; /* Laranja substituindo o vermelho */
-      width: 34px;
-      height: 24px;
-      border-radius: 6px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .play-triangle {
-      width: 0;
-      height: 0;
-      border-top: 6px solid transparent;
-      border-bottom: 6px solid transparent;
-      border-left: 11px solid #000000; /* Preto substituindo o branco */
-      margin-left: 2px;
-    }
-
-    .logo-text {
-      font-size: 20px;
+    .logo-part1 {
+      color: #ffffff;
+      font-size: 22px;
       font-weight: 800;
       letter-spacing: -0.5px;
-      background-color: #ff6600; /* Fundo laranja na logo */
-      color: #000000; /* Texto preto na logo */
-      padding: 2px 8px;
-      border-radius: 4px;
+    }
+
+    .logo-part2 {
+      background-color: #ff9000;
+      color: #000000;
+      font-size: 22px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 5px;
+      letter-spacing: -0.5px;
     }
 
     /* Barra de Pesquisa */
@@ -98,32 +86,32 @@
     .search-bar input {
       width: 100%;
       padding: 10px 15px;
-      background-color: #121212;
-      border: 1px solid #303030;
+      background-color: #141414;
+      border: 1px solid #2b2b2b;
       border-radius: 20px 0 0 20px;
       color: white;
-      font-size: 16px;
+      font-size: 15px;
       outline: none;
     }
 
     .search-bar input:focus {
-      border-color: #ff6600;
+      border-color: #ff9000;
     }
 
     .search-bar button {
       padding: 0 20px;
       background-color: #222222;
-      border: 1px solid #303030;
+      border: 1px solid #2b2b2b;
       border-left: none;
       border-radius: 0 20px 20px 0;
-      color: white;
+      color: #ff9000;
       cursor: pointer;
       display: flex;
       align-items: center;
     }
 
     .search-bar button:hover {
-      background-color: #303030;
+      background-color: #2f2f2f;
     }
 
     .header-right {
@@ -133,12 +121,13 @@
     }
 
     .avatar {
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      background-color: #ff6600;
+      background-color: #ff9000;
       color: #000000;
-      font-weight: bold;
+      font-weight: 800;
+      font-size: 14px;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -157,7 +146,8 @@
       height: calc(100vh - 60px);
       position: sticky;
       top: 60px;
-      background-color: #0f0f0f;
+      background-color: #0b0b0b;
+      border-right: 1px solid #1a1a1a;
     }
 
     .sidebar-item {
@@ -165,23 +155,23 @@
       align-items: center;
       gap: 20px;
       padding: 10px 12px;
-      border-radius: 10px;
+      border-radius: 8px;
       cursor: pointer;
       font-size: 14px;
-      color: #f1f1f1;
+      color: #e0e0e0;
     }
 
     .sidebar-item:hover, .sidebar-item.active {
-      background-color: #272727;
+      background-color: #1f1f1f;
     }
 
     .sidebar-item.active .material-icons {
-      color: #ff6600;
+      color: #ff9000;
     }
 
     hr {
       border: 0;
-      border-top: 1px solid #272727;
+      border-top: 1px solid #222222;
       margin: 12px 0;
     }
 
@@ -189,6 +179,7 @@
     main {
       flex: 1;
       padding: 20px;
+      background-color: #000000;
     }
 
     .categories {
@@ -199,18 +190,22 @@
     }
 
     .chip {
-      background-color: #272727;
+      background-color: #1f1f1f;
       color: #ffffff;
-      padding: 6px 14px;
-      border-radius: 8px;
+      padding: 7px 14px;
+      border-radius: 6px;
       font-size: 14px;
       cursor: pointer;
       white-space: nowrap;
       border: none;
     }
 
+    .chip:hover {
+      background-color: #2e2e2e;
+    }
+
     .chip.active {
-      background-color: #ff6600;
+      background-color: #ff9000;
       color: #000000;
       font-weight: bold;
     }
@@ -233,14 +228,11 @@
     .thumbnail {
       width: 100%;
       aspect-ratio: 16 / 9;
-      background-color: #202020;
-      border-radius: 12px;
+      background-color: #1a1a1a;
+      border-radius: 8px;
       position: relative;
       overflow: hidden;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      border: 1px solid #2a2a2a;
+      border: 1px solid #262626;
     }
 
     .thumbnail img {
@@ -253,8 +245,8 @@
       position: absolute;
       bottom: 8px;
       right: 8px;
-      background-color: rgba(0, 0, 0, 0.85);
-      color: #ff6600;
+      background-color: rgba(0, 0, 0, 0.9);
+      color: #ff9000;
       padding: 2px 6px;
       border-radius: 4px;
       font-size: 12px;
@@ -271,9 +263,10 @@
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      background-color: #ff6600;
+      background-color: #ff9000;
       color: #000000;
-      font-weight: bold;
+      font-weight: 800;
+      font-size: 13px;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -281,15 +274,15 @@
     }
 
     .video-details h3 {
-      font-size: 16px;
+      font-size: 15px;
       line-height: 1.4;
       margin-bottom: 4px;
       color: #ffffff;
     }
 
     .video-details p {
-      font-size: 14px;
-      color: #aaaaaa;
+      font-size: 13px;
+      color: #999999;
     }
 
     /* Responsividade */
@@ -298,7 +291,7 @@
         display: none;
       }
       .header-center {
-        width: 60%;
+        width: 55%;
       }
     }
   </style>
@@ -310,10 +303,8 @@
     <div class="header-left">
       <span class="material-icons menu-icon">menu</span>
       <a href="#" class="logo">
-        <div class="logo-icon">
-          <div class="play-triangle"></div>
-        </div>
-        <span class="logo-text">TUBE RUBI</span>
+        <span class="logo-part1">Tube</span>
+        <span class="logo-part2">Rubi</span>
       </a>
     </div>
 
@@ -382,7 +373,6 @@
   </div>
 
   <script>
-    // Lista de vídeos de exemplo
     const videos = [
       {
         title: "Criando um site clone do zero com HTML, CSS e JS",
@@ -426,3 +416,11 @@
       },
       {
         title: "O futuro da Inteligência Artificial no desenvolvimento web",
+        channel: "Futuro Tech",
+        views: "200 mil visualizações • há 4 dias",
+        duration: "15:03",
+        thumb: "https://unsplash.com",
+        initial: "FT"
+      }
+    ];
+

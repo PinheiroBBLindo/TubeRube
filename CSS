@@ -1,0 +1,26 @@
+    /* Logo TUBE RUBE (Estilo Retângulo Laranja e Preto) */
+    .logo {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      gap: 4px;
+      cursor: pointer;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .logo-part1 {
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-part2 {
+      background-color: #ff9000; /* Laranja clássico desse estilo */
+      color: #000000;
+      font-size: 22px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 5px;
+      letter-spacing: -0.5px;
+    }
